@@ -15,7 +15,9 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy import text
 
-from src.database.connection import get_engine
+from src.database.connection import get_engine, instalar_mensajes_de_error
+
+instalar_mensajes_de_error()  # errores de conexión en una línea, sin traza (DEF-001)
 
 OUT = Path(os.getenv("ATLAS_CACHE", "data/cache/atlas"))
 OUT.mkdir(parents=True, exist_ok=True)

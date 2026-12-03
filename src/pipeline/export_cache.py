@@ -30,10 +30,12 @@ import sys
 import pandas as pd
 from sqlalchemy import bindparam, text
 
-from src.database.connection import get_engine
+from src.database.connection import get_engine, instalar_mensajes_de_error
 from src.pipeline.common import (cache_dir, load_params, now_utc, read_accessions,
                                  setup_logging, write_provenance)
 from src.pipeline.motif_sources import build_source_resolver, regulog_accessions
+
+instalar_mensajes_de_error()  # errores de conexión en una línea, sin traza (DEF-001)
 
 log = logging.getLogger("export_cache")
 GENE_INDEX_CHUNK = 100

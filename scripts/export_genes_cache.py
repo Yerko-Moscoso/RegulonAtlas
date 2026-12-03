@@ -17,7 +17,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from sqlalchemy import text
 
-from src.database.connection import get_engine
+from src.database.connection import get_engine, instalar_mensajes_de_error
+
+instalar_mensajes_de_error()  # errores de conexión en una línea, sin traza (DEF-001)
 
 OUT = Path("data/cache/atlas/genes_all.parquet")
 QUERY = "SELECT gene_id, genome_id, locus_tag, gene_name, operon_id FROM genes ORDER BY gene_id"
