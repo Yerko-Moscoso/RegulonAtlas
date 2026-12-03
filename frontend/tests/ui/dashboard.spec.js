@@ -80,6 +80,22 @@ test("la red queda encuadrada y la leyenda no la tapa", async ({ page }) => {
   await expect.poll(async () => (await graphState(page))?.inside).toBe(true);
 });
 
+test("el primer dibujo de 2.000 aristas cumple RT-06 (≤ 5 s)", async ({ page }) => {
+  // DEF-006 / CP-05.4: permissive, GCF_000012945.1. Antes de la v1.0.1 tardaba ~7 s; con la corrección, ~2,2 s.
+  await page.goto("/");
+  await openView(page, "networks");
+  await page.locator("main select").first().selectOption("4");
+  await page.waitForLoadState("networkidle");
+  const search = page.getByLabel("Search organism or accession");
+  await search.fill("GCF_000012945.1");
+  await search.press("Enter");
+  await expect(page.locator("main")).toContainText("of 3,285", { timeout: 60_000 });
+  const t0 = Date.now();
+  await page.locator("main select:has(option[value='2000'])").selectOption("2000");
+  await expect.poll(async () => (await graphState(page))?.nodes, { timeout: 30_000, intervals: [50] }).toBe(941);
+  expect(Date.now() - t0).toBeLessThanOrEqual(5_000);
+});
+
 test("la descarga desde Regulatory Networks incluye la imagen", async ({ page }) => {
   await page.goto("/");
   await openView(page, "networks");

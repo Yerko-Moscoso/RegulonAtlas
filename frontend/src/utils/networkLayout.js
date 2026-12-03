@@ -176,6 +176,9 @@ export const snapshotPositions = (cy) => {
   return positions;
 };
 
+// DEF-006: uniformNodeDimensions y edgeElasticity 0.2 (antes 0.45, el valor por defecto) bajan el cálculo de la red
+// de 2.000 aristas de 3,7 a 2,2 s (primer dibujo en el navegador: de 7 a 2,2 s) y dejan menos nodos encimados
+// (341 -> 19), sin empeorar las redes medianas ni pequeñas. Detalle en docs/correcciones_v1.0.1.md.
 export const FCOSE_LAYOUT = {
   name: "fcose",
   quality: "default",
@@ -183,6 +186,8 @@ export const FCOSE_LAYOUT = {
   randomize: true,
   nodeRepulsion: 6500,
   idealEdgeLength: 50,
+  edgeElasticity: 0.2,
+  uniformNodeDimensions: true,
   padding: 30,
   fit: false,
 };
