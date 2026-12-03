@@ -599,6 +599,8 @@ export const EXACT = {
   "This result records its commit, but not the version of its input.": "Este resultado registra su commit, pero no la versión de su entrada.",
   "Generated with uncommitted changes (git_dirty: true).": "Generado con cambios sin commit (git_dirty: true).",
   "git_dirty not recorded.": "git_dirty no registrado.",
+  "The code has uncommitted changes: this result cannot be traced to the current code until they are committed.":
+    "El código tiene cambios sin commit: este resultado no se puede asociar al código actual hasta hacer el commit.",
   "Current cache manifest not found.": "No se encontró el manifiesto actual de la caché.",
   "Metrics manifest not found.": "No se encontró el manifiesto de métricas.",
   "Validation manifest not found.": "No se encontró el manifiesto de validación.",

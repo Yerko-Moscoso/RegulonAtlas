@@ -8,7 +8,7 @@ existen. Las decisiones salen de scripts/explore_status.py:
       validation y metrics   -> copia de la caché en su manifiesto == manifiesto actual de la caché
       comparison y robustness -> metrics_manifest == git_commit actual de metrics
       baseline               -> created_at posterior a la exportación de fimo_hits
-  - Problemas (status "warning"): git_dirty true, commit que ya no está en el historial, archivos declarados
+  - Problemas (status "warning"): el código actual con cambios sin commit (DEF-008), git_dirty true, commit que ya no está en el historial, archivos declarados
     que faltan o entrada desactualizada. Sin manifiesto: status "missing".
   - Limitaciones conocidas (notas, no problemas): la exportación de la caché no registra el commit.
 """
@@ -154,6 +154,8 @@ def _up_to_date(s, m, cache, manifests):
 def pipeline_status(root=Path(".")):
     """Estado de cada etapa del pipeline del atlas, en orden."""
     root = Path(root)
+    # Estado del código en la carpeta evaluada (no en la carpeta actual): None si no es un repositorio git
+    code = {"git_commit": git_commit(cwd=root), "git_dirty": git_dirty(cwd=root)}
     cache = _read_json(root / CACHE_MANIFEST)
     manifests = {s["id"]: _read_json(root / s["dir"] / "manifest.json") for s in RESULT_STEPS}
 
@@ -177,6 +179,9 @@ def pipeline_status(root=Path(".")):
                 step["issues"].append("Generated with uncommitted changes (git_dirty: true).")
             if step["git_dirty"] is None:
                 step["issues"].append("git_dirty not recorded.")
+            if code["git_dirty"]:  # DEF-008: el código actual ya no es el del commit registrado
+                step["issues"].append("The code has uncommitted changes: this result cannot be traced to the current "
+                                      "code until they are committed.")
             if step["commit_in_history"] is False:
                 step["issues"].append(f"Commit {step['git_commit']} is not in the git history.")
             if step["files_missing"]:
@@ -189,7 +194,7 @@ def pipeline_status(root=Path(".")):
     summary = {k: sum(st["status"] == k for st in steps) for k in ("ok", "warning", "missing")}
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "code": {"git_commit": git_commit(), "git_dirty": git_dirty()},
+        "code": code,
         "summary": summary,
         "steps": steps,
     }

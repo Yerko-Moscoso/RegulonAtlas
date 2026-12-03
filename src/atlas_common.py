@@ -62,21 +62,21 @@ def is_atlas_selection(selection):
     return selection.str.split().str[0].isin(ATLAS_SELECTIONS)
 
 
-def git_commit():
+def git_commit(cwd=None):
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
-                             capture_output=True, text=True, check=True)
+                             capture_output=True, text=True, check=True, cwd=cwd)
         return out.stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
 
 
-def git_dirty():
+def git_dirty(cwd=None):
     """True si hay archivos versionados con cambios sin commit: en ese caso git_commit
-    no describe el código que generó los resultados."""
+    no describe el código que generó los resultados. None si no hay git (p. ej. una copia sin .git)."""
     try:
         out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
-                             capture_output=True, text=True, check=True)
+                             capture_output=True, text=True, check=True, cwd=cwd)
         return bool(out.stdout.strip())
     except (OSError, subprocess.CalledProcessError):
         return None

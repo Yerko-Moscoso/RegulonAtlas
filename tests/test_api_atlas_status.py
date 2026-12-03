@@ -4,6 +4,7 @@ Las pruebas de humo necesitan los manifiestos reales (se omiten si faltan); las 
 falsos en un directorio temporal para comprobar cada regla.
 """
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -117,3 +118,34 @@ def test_detects_intervals_built_from_old_validation(tmp_path):
 def test_missing_manifests(tmp_path):
     d = pipeline_status(tmp_path)
     assert d["summary"] == {"ok": 0, "warning": 0, "missing": len(STEP_IDS)}
+
+
+def _git(root, *args):
+    subprocess.run(["git", "-c", "user.name=prueba", "-c", "user.email=prueba@example.invalid", *args],
+                   cwd=root, check=True, capture_output=True)
+
+
+def test_uncommitted_code_turns_results_into_warnings(tmp_path):
+    """DEF-008: con cambios sin commit en el código, cada resultado pasa a warning con la causa."""
+    _fake_atlas(tmp_path)
+    (tmp_path / "README.md").write_text("atlas de prueba\n")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "README.md")
+    _git(tmp_path, "commit", "-q", "-m", "inicio")
+    aviso = "The code has uncommitted changes"
+
+    limpio = pipeline_status(tmp_path)
+    assert limpio["code"]["git_dirty"] is False
+    assert not any(aviso in i for s in limpio["steps"] for i in s["issues"])
+
+    (tmp_path / "README.md").write_text("atlas de prueba\n# cambio\n")
+    sucio = pipeline_status(tmp_path)
+    assert sucio["code"]["git_dirty"] is True
+    resultados = [s for s in sucio["steps"] if s["kind"] == "result" and s["exists"]]
+    assert resultados and all(s["status"] == "warning" and any(aviso in i for i in s["issues"]) for s in resultados)
+
+
+def test_copy_without_git_has_no_code_state(tmp_path):
+    """Una copia sin .git (como la de la máquina virtual) no inventa advertencias."""
+    _fake_atlas(tmp_path)
+    assert pipeline_status(tmp_path)["code"] == {"git_commit": None, "git_dirty": None}
