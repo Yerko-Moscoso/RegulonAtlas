@@ -162,7 +162,7 @@ Resultado esperado de `make all` (verificado el 26-11-2026 en el clon limpio con
   (`DataFrame.equals` exacto). Solo cambia la versión de pyarrow que escribe el archivo (23.0.1 en el servidor, 26.0.1 en el
   entorno nuevo).
 - `metrics/metrics_vs_external.tsv` (20 valores de `spearman`) y `baseline/vs_networks.tsv` (35 valores de precisión,
-  sensibilidad y F1): diferencias en el último decimal, como máximo 9×10⁻¹⁷ en valor absoluto (6×10⁻¹⁵ relativo), por
+  sensibilidad y F1): diferencias en el último decimal, como máximo 5,6×10⁻¹⁶ en valor absoluto en `metrics_vs_external.tsv` y 9,4×10⁻¹⁷ en `vs_networks.tsv` (6×10⁻¹⁵ relativo), por
   versiones más nuevas de numpy/pandas. No cambia ninguna conclusión.
 - Ampliaciones: `comparison_adjusted/*.tsv` con diferencias de redondeo (≤ 2×10⁻¹⁴ absoluto); el resto, idéntico.
 - Los resultados de `make extensions` también están en el archivo, pero no los produce `make all`.
