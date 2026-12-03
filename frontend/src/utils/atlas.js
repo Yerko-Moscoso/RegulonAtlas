@@ -16,6 +16,9 @@ export const ATLAS_SELECTIONS = new Set(["representative", "forced", "replacemen
 export const isAtlasSelection = (selection) => ATLAS_SELECTIONS.has(String(selection ?? "").split(" ")[0]);
 
 export const fmtInt = (n) => (n == null ? "—" : Number(n).toLocaleString("en-US"));
+
+// Cantidad con su sustantivo en singular o plural: fmtCount(1, "edge") -> "1 edge", fmtCount(3, "TF") -> "3 TFs"
+export const fmtCount = (n, singular, plural = `${singular}s`) => `${fmtInt(n)} ${Number(n) === 1 ? singular : plural}`;
 // Fecha legible de un manifiesto: "2026-10-19 12:05 UTC" (o solo la fecha si no trae hora).
 export const fmtDateTime = (s) =>
   s ? String(s).replace("T", " ").slice(0, 16) + (String(s).length > 10 ? " UTC" : "") : "—";

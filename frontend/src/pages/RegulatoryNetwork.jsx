@@ -3,7 +3,7 @@ import CytoscapeComponent from "react-cytoscapejs";
 import { Search, X, Info, Loader2 } from "lucide-react";
 import { api } from "../services/api";
 import NetworkSelector from "../components/NetworkSelector";
-import { networkFilters } from "../utils/atlas";
+import { fmtCount, networkFilters } from "../utils/atlas";
 import CoverageNote from "../components/CoverageNote";
 import DownloadButton from "../components/DownloadButton";
 import {
@@ -138,7 +138,7 @@ function OrganismSearch({ options, value, onChange, disabled }) {
                 {o.label}
               </span>
               <span className="text-[11px] font-mono text-[#94A3B8] shrink-0">
-                {o.id}, {o.nEdges > 0 ? `${fmtInt(o.nEdges)} edges` : "no edges"}
+                {o.id}, {o.nEdges > 0 ? fmtCount(o.nEdges, "edge") : "no edges"}
               </span>
             </li>
           ))}
@@ -198,7 +198,7 @@ export default function RegulatoryNetwork({ initialOrganism }) {
           nEdges: g.n_edges,
           selection: g.selection,
           muted: !(g.n_edges > 0),
-          meta: g.n_edges > 0 ? `${fmtInt(g.n_edges)} edges` : "no edges"
+          meta: g.n_edges > 0 ? fmtCount(g.n_edges, "edge") : "no edges"
         }));
         setOrganismList(list);
         // La lista trae todos los genomas, así que el organismo elegido siempre se conserva.

@@ -17,7 +17,7 @@ import NetworkSelector from "../components/NetworkSelector";
 import OrganismSearch from "../components/OrganismSearch";
 import CoverageNote from "../components/CoverageNote";
 import ReliabilityCard from "../components/ReliabilityCard";
-import { DEFAULT_NETWORK, DEFAULT_GENOME, fmtInt } from "../utils/atlas";
+import { DEFAULT_NETWORK, DEFAULT_GENOME, fmtCount, fmtInt } from "../utils/atlas";
 import { METRIC_LABELS } from "../utils/metrics";
 
 // Huella topológica de cada genoma: su posición (percentil) en cada métrica
@@ -169,7 +169,7 @@ export default function Fingerprints({ initialOrganism }) {
         id: g.accession,
         label: g.ncbi_organism || g.accession,
         muted: !g.has_edges,
-        meta: `${g.has_edges ? `${fmtInt(g.n_tf)} TFs, ${fmtInt(g.n_edges)} edges` : "no edges"}${
+        meta: `${g.has_edges ? `${fmtCount(g.n_tf, "TF")}, ${fmtCount(g.n_edges, "edge")}` : "no edges"}${
           g.in_atlas ? "" : ", auxiliary"
         }`,
       })),

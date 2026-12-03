@@ -6,7 +6,7 @@ import { clickable, FOCUS_RING } from "../utils/a11y";
 import NetworkSelector from "../components/NetworkSelector";
 import CoverageNote from "../components/CoverageNote";
 import OrganismSearch from "../components/OrganismSearch";
-import { DEFAULT_NETWORK, DEFAULT_GENOME, fmtInt, networkFilters, selectClass } from "../utils/atlas";
+import { DEFAULT_NETWORK, DEFAULT_GENOME, fmtCount, fmtInt, networkFilters, selectClass } from "../utils/atlas";
 import { METRIC_LABELS } from "../utils/metrics";
 
 // Métricas topológicas propias de las redes del atlas (make metrics-atlas,
@@ -228,7 +228,7 @@ export default function Metrics({ initialOrganism }) {
         id: g.accession,
         label: g.ncbi_organism || g.accession,
         muted: !g.has_edges,
-        meta: `${g.has_edges ? `${fmtInt(g.n_tf)} TFs, ${fmtInt(g.n_edges)} edges` : "no edges"}${
+        meta: `${g.has_edges ? `${fmtCount(g.n_tf, "TF")}, ${fmtCount(g.n_edges, "edge")}` : "no edges"}${
           g.in_atlas ? "" : ", auxiliary"
         }`,
       })),

@@ -6,7 +6,7 @@ import { Loader2, Info } from "lucide-react";
 import { api } from "../services/api";
 import NetworkSelector from "../components/NetworkSelector";
 import OrganismSearch from "../components/OrganismSearch";
-import { DEFAULT_NETWORK, DEFAULT_GENOME, fmtInt, selectClass } from "../utils/atlas";
+import { DEFAULT_NETWORK, DEFAULT_GENOME, fmtCount, fmtInt, selectClass } from "../utils/atlas";
 import { METRIC_LABELS } from "../utils/metrics";
 import Collapsible from "../components/Collapsible";
 import ScrollX from "../components/ScrollX";
@@ -241,7 +241,7 @@ export default function Robustness({ initialOrganism }) {
         id: g.accession,
         label: g.ncbi_organism || g.accession,
         muted: g.n_edges < 10,
-        meta: g.n_edges < 10 ? `${fmtInt(g.n_edges)} edges (fewer than 10, not subsampled)` : `${fmtInt(g.n_edges)} edges`,
+        meta: g.n_edges < 10 ? `${fmtCount(g.n_edges, "edge")} (fewer than 10, not subsampled)` : fmtCount(g.n_edges, "edge"),
       })),
     [genomes]
   );
