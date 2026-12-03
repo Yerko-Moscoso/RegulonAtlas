@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 from src.api.export_i18n import FILTER_NAMES, number, tr
 from src.atlas_common import ATLAS_SELECTIONS
 from src.api.routers import atlas_extensions, atlas_metrics, atlas_validation
-from src.api.routers.atlas import _genoma, _manifest, _red, listar_redes, pares_tf_operon
+from src.api.routers.atlas import _genoma, _manifest, _red, familia_tf, listar_redes, pares_tf_operon
 
 router = APIRouter(prefix="/atlas/export", tags=["atlas-export"])
 
@@ -227,7 +227,7 @@ def _tablas_red(red: dict, genome_id: int, min_confidence: float):
                            motifs=[por_par[(k, o)] for k, o in zip(pares.tf_key, pares.target_operon)])
 
     conteo_tf = pares.groupby("tf_key").agg(n_targets=("target_operon", "nunique"), max_confidence=("confidence", "max"))
-    familia = pares.groupby("tf_key").tf_family.first()  # primera familia conocida del TF
+    familia = familia_tf(e)  # misma regla que el grafo (DEF-003)
     tfs = (pares.drop_duplicates("tf_key").drop(columns="motifs", errors="ignore")
            .merge(conteo_tf, left_on="tf_key", right_index=True)
            .assign(network=red["name"], motifs=lambda d: d.tf_key.map(por_tf),

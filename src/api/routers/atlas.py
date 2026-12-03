@@ -86,6 +86,16 @@ def pares_tf_operon(network_id: int, genome_id: int, min_confidence: float = 0.0
     return e, pares, total_pares
 
 
+def familia_tf(e: pd.DataFrame) -> pd.Series:
+    """Familia de cada TF: la de su arista más confiable que la tenga (regla única del grafo y del Excel).
+
+    La familia no viene en todas las aristas de un TF (p. ej. CRP en E. coli: 44 de 81). Tomarla solo de la arista
+    de mayor confidence dejaba la familia vacía aunque el dato existiera (DEF-003).
+    """
+    return (e.dropna(subset=["tf_family"]).sort_values("confidence", ascending=False, na_position="last")
+            .groupby("tf_key").tf_family.first())
+
+
 # ----------------------------------------------------------------- endpoints
 
 @router.get("/networks")
@@ -145,13 +155,14 @@ def grafo(network_id: int, accession: str,
 
     # Motivos de cada TF en este genoma (antes de colapsar aristas)
     motivos = e.groupby("tf_key").motif_key.apply(lambda s: sorted(s.dropna().unique().tolist()))
+    familias = familia_tf(e)
 
     filtradas = len(pares)
     pares = pares.head(max_edges)
 
     nodos_tf = [
         {"data": {"id": f"tf:{r.tf_key}", "label": r.tf_name, "node_type": "TF",
-                  "family": _v(r.tf_family), "motifs": motivos.get(r.tf_key, [])}}
+                  "family": _v(familias.get(r.tf_key)), "motifs": motivos.get(r.tf_key, [])}}
         for r in pares.drop_duplicates("tf_key").itertuples()
     ]
     nodos_op = [

@@ -64,6 +64,16 @@ def test_download_is_not_truncated():
     assert len(_filas(wb["Edges"])) == 5822
 
 
+def test_tf_family_is_known_in_graph_and_excel():
+    """DEF-003: la familia se toma de la arista más confiable que la tenga, igual en el grafo y en el Excel."""
+    nodos = client.get(f"/api/v1/atlas/networks/3/graph/{ECOLI}", params={"max_edges": 5000}).json()["elements"]["nodes"]
+    grafo = {n["data"]["label"].casefold(): n["data"]["family"] for n in nodos if n["data"]["node_type"] == "TF"}
+    assert grafo["crp"] == "CRP"
+    assert sum(f is not None for f in grafo.values()) == 84  # antes 73 de 118
+    excel = {f["TF"].casefold(): f["TF family"] for f in _filas(_libro(f"/api/v1/atlas/export/network/3/{ECOLI}")["TFs"])}
+    assert excel == grafo
+
+
 def test_confidence_filter_matches_graph():
     g = client.get(f"/api/v1/atlas/networks/3/graph/{ECOLI}", params={"min_confidence": 0.7, "max_edges": 5000}).json()
     filas = _filas(_libro(f"/api/v1/atlas/export/network/3/{ECOLI}", min_confidence=0.7)["Edges"])
