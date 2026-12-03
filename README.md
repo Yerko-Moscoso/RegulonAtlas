@@ -30,11 +30,12 @@ instalación sin base de datos y paquete de datos).
 Requisitos (medidos; detalle en [`docs/requisitos_y_datos.md`](docs/requisitos_y_datos.md)): Linux x86_64 (o WSL2, por
 confirmar), 4 núcleos, 4 GB de RAM libres, 3,5 GB de disco, git, GNU make, bash, curl y conda (Miniforge).
 
-No hace falta acceso a MariaDB: la caché del atlas se descarga como archivo adjunto del release `v1.0`.
+No hace falta acceso a MariaDB: la caché del atlas se descarga como archivo adjunto del release `v1.0`. La `v1.0.1` usa el
+mismo paquete, porque sus correcciones no cambian el análisis.
 
 ```bash
 git clone https://github.com/Yerko-Moscoso/RegulonAtlas.git && cd RegulonAtlas
-                                          # rama main: versión actual (la etiqueta v1.0 es la versión final del 26-11-2026)
+                                          # rama main: versión actual (etiqueta v1.0.1)
 
 conda env create -f environment.yml      # entorno "bioinfo"
 conda activate bioinfo
@@ -118,7 +119,8 @@ inglés y español; los datos e identificadores no se traducen.
 ## Etiquetas
 
 `semana09-auditoria`, `semana10-validacion`, `semana11-metricas`, `congelamiento-v1` (funciones congeladas al cierre de la
-semana 13) y `v1.0` (versión final, 26-11-2026). `main`, `dev` y `v1.0` apuntan al mismo commit.
+semana 13), `v1.0` (versión final, 26-11-2026) y `v1.0.1` (03-12-2026: corrige los defectos del plan de pruebas de la
+`v1.0`, sin cambiar el análisis ni sus resultados).
 
 Respaldos (26-11-2026), por si hay que volver al estado anterior: rama `respaldo/main-semana11` y etiqueta
 `respaldo-main-semana11` (el `main` anterior, hasta la semana 11), y etiquetas `respaldo-v1.0-original` y

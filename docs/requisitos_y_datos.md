@@ -1,4 +1,4 @@
-# Requisitos del sistema y paquete de datos (v1.0)
+# Requisitos del sistema y paquete de datos (v1.0 y v1.0.1)
 
 *Medido el 26-11-2026 sobre la rama `dev` (código de la etiqueta `v1.0`), en un clon limpio y con un entorno conda nuevo.
 Lo que no se pudo medir dice **Por confirmar**.*
@@ -120,12 +120,12 @@ exportó de MariaDB (solo SELECT) el 14, 15 y 19-10-2026; es la misma con la que
 
 ### 4.2 Descargar, verificar y descomprimir
 
-Los archivos van adjuntos al release `v1.0` de GitHub:
+Los archivos van adjuntos al release `v1.0` de GitHub. Sirven sin cambios para la `v1.0.1`, que no modifica el análisis:
 
 ```bash
 git clone https://github.com/Yerko-Moscoso/RegulonAtlas.git
 cd RegulonAtlas
-git checkout v1.0
+git checkout v1.0.1
 
 B=https://github.com/Yerko-Moscoso/RegulonAtlas/releases/download/v1.0
 curl -LO $B/regulonatlas_cache_v1.0.tar.gz
